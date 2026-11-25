@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper."
+title: "Weekly Potential Fishing Zone prediction, North Indian Ocean (ST-UNet)"
+type: software
+authors:
+  - family-names: Raut
+    given-names: A.
+  - family-names: Rele
+    given-names: C.
+  - family-names: Kulkarni
+    given-names: S.
+  - family-names: Makdey
+    given-names: S.
+preferred-citation:
+  type: conference-paper
+  title: "Spatiotemporal U-Net with Focal Tversky Loss for Weekly Potential Fishing Zone Prediction in the North Indian Ocean"
+  authors:
+    - family-names: Raut
+      given-names: A.
+    - family-names: Rele
+      given-names: C.
+    - family-names: Kulkarni
+      given-names: S.
+    - family-names: Makdey
+      given-names: S.
+  collection-title: "2026 IEEE International Conference on Applied Intelligence Devices, Machine Learning, and Data Science (AIDML)"
+  year: 2026
+  doi: https://doi.org/10.1109/AIDML70736.2026.11749266
+  location:
+    name: "Bilaspur, India"

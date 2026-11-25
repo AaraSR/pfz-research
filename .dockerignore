@@ -1,0 +1,11 @@
+.git
+.env
+data
+outputs
+checkpoints/*.keras
+checkpoints/*/
+**/__pycache__
+.pytest_cache
+*.nc
+*.npz
+*.npy

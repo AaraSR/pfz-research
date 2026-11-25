@@ -1,0 +1,40 @@
+# secrets
+.env
+*.pem
+*credentials*
+config_private.py
+
+# data (download it yourself, see README)
+data/
+*.nc
+*.csv
+!tests/**/*.csv
+
+# generated results and weights (publish checkpoints on Hugging Face instead)
+outputs/
+checkpoints/*
+!checkpoints/manifest.json
+!checkpoints/README.md
+*.keras
+*.h5
+*.weights.h5
+*.npz
+*.npy
+*.pkl
+
+# python / tools
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+build/
+dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
