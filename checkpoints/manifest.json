@@ -1,0 +1,495 @@
+{
+  "note": "Expected checkpoint files per model. sha256 / size_bytes are null until you run `python -m pfz manifest` on your own checkpoints. No file has been uploaded by this repository.",
+  "repo_id": "AaraSR/pfz-research",
+  "revision": "main",
+  "files": [
+    {
+      "model": "st_unet",
+      "status": "final",
+      "implemented_in_repo": true,
+      "file": "st_unet/st_unet.keras",
+      "sha256": "854e4ef06a4d341714b5f70a0fd37bfca8cc9fa79854dd9a3395e9f66177d4ed",
+      "size_bytes": 3362723
+    },
+    {
+      "model": "st_unet",
+      "status": "final",
+      "implemented_in_repo": true,
+      "file": "st_unet/st_unet_evaluated.keras",
+      "sha256": null,
+      "size_bytes": null
+    },
+    {
+      "model": "lstm_daily",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_best.keras",
+      "sha256": "b6d1ee8d81af5db659caf87e6041cb7865a4a884f1b40333ca2a2fac187695c8",
+      "size_bytes": 12908854
+    },
+    {
+      "model": "lstm_daily",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_finetuned.keras",
+      "sha256": "f209c5337402804794884a5ef33e4699cf91434683245d424539c77ff6fc4433",
+      "size_bytes": 12908728
+    },
+    {
+      "model": "lstm_daily",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_weighted_penalty.keras",
+      "sha256": "45d5eb1d544083090c9f19b845b3bf5d19b1a97dadd6515bc8983a9d61d716f0",
+      "size_bytes": 12908977
+    },
+    {
+      "model": "lstm_trackb",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_spatial.keras",
+      "sha256": "b9656cb7d4bd30ff1a4b1779c76033af70e64fbec47215b7d0a07e44b88ac377",
+      "size_bytes": 12915128
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_cluster_0.keras",
+      "sha256": "4ed0b675b82fdeacdb15a0f353f4b58cf2854ab552b0f175a10d88cf4e626528",
+      "size_bytes": 1098261
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_cluster_1.keras",
+      "sha256": "d0fe142aab3c6b5011120e5b1f9068ecfc35590879b22dd987adfc55cc9119bd",
+      "size_bytes": 1017487
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_cluster_2.keras",
+      "sha256": "c8fd3c9db45629519ea4dfed87a7e22a47df8a9ba38573c70c0f7f5b40907cf7",
+      "size_bytes": 1062631
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_cluster_3.keras",
+      "sha256": "6457c4a1dc8653a918c97ef07925957f58cc6b79f4673351b3507e4f90d310bb",
+      "size_bytes": 1129555
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_cluster_4.keras",
+      "sha256": "18e424b88174520dfdaa125233d79a40a7a67e93f5be67ea31d1b1e15d1f4bbd",
+      "size_bytes": 607626
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_cluster_5.keras",
+      "sha256": "0aa6cf401dc1bb27a26b69232582ff979f78d04867ed3c248a65a9a871d526d3",
+      "size_bytes": 870971
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_perpix_cluster_0.keras",
+      "sha256": "59f37aeebfd06f4782e88e4a32019eefc6b7132bfb851b6a843f975dffae54ae",
+      "size_bytes": 416554
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_perpix_cluster_1.keras",
+      "sha256": "3e45efc5e31fff920abba3cf229d1fe362ca05903fd10ebf53ec6e055c272ea9",
+      "size_bytes": 416564
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_perpix_cluster_2.keras",
+      "sha256": "8af49d4d3195a17eba8cbd9610750405a460d98f8cb6c96528036f909ac9338d",
+      "size_bytes": 416564
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_perpix_cluster_3.keras",
+      "sha256": "d3ac344977a5a3754e534211cccd8b233d99ee11cba1537c070616b60dccb7c6",
+      "size_bytes": 416564
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_perpix_cluster_4.keras",
+      "sha256": "d38d9865c486e1fe39b0a396072603f2377b26d921f035157624052368e76830",
+      "size_bytes": 416563
+    },
+    {
+      "model": "regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "pfz_lstm_perpix_cluster_5.keras",
+      "sha256": "1d964bfbacb9a90c42f7a890effb4704eb55e654d8e6b7f2c35bc348b0f9bc4e",
+      "size_bytes": 416568
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_c0.keras",
+      "sha256": "71b885073ebe4190b402b0b3a0fc53befe4a1a19ed97e925a01f2f33ba104896",
+      "size_bytes": 1846762
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_c1.keras",
+      "sha256": "41e4a8843a18fd82833a22bc905942d5e58e66f2716be73132988d8d3a634342",
+      "size_bytes": 1373544
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_c2.keras",
+      "sha256": "00b80bf4e88643151b5c0c1b89582c2b4cbc5e2b70dca9389e684bf9c60f240e",
+      "size_bytes": 1913688
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_c3.keras",
+      "sha256": "b6a4d95dfdef4b7bbebe9ae96aa1c8ac1d30810bb8cebe01e8d164ee6b81dc49",
+      "size_bytes": 1662624
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_c4.keras",
+      "sha256": "08eb29e381b7dfb593bc999d5710183ec399beb0b0a90af5cfd91399ad4c5cdd",
+      "size_bytes": 1505020
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_c5.keras",
+      "sha256": "913f476ede547d90add0d187732dc1698d4d9ebb141776f14fba84801bb754c0",
+      "size_bytes": 1901019
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_sparse_c0.keras",
+      "sha256": "3d8ab38f3d4fa1a719db408e400013492b93df0e0ed916020be44d98af5b4f2b",
+      "size_bytes": 1846751
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_sparse_c1.keras",
+      "sha256": "d3926b87aebb1a4f05a510e34ace751676ac119946c077738aac41076426b9e6",
+      "size_bytes": 1373541
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_sparse_c2.keras",
+      "sha256": "becb2db352e6c53edc03102e997505f5d77defff40deeb75e76b7e90ef2916a7",
+      "size_bytes": 1913685
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_sparse_c3.keras",
+      "sha256": "079e4af99e39107ff2e65d4a71fc0bac1f047e0e29fbf516e50aac513e550333",
+      "size_bytes": 1662622
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_sparse_c4.keras",
+      "sha256": "256cab12e979f96ba4e60fa6677dbf2973298245f399f0b71fdad0e1207e2a2f",
+      "size_bytes": 1505014
+    },
+    {
+      "model": "weekly_regional_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly/pfz_lstm_weekly_sparse_c5.keras",
+      "sha256": "52da99507da88c3cef73e1cbe891a963dee43a6a70764b2dc85fbb77d36724bd",
+      "size_bytes": 1901018
+    },
+    {
+      "model": "weekly_temporal_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly_temporal/pfz_temporal_attn_c0.keras",
+      "sha256": "fda3f0edf74fb9fce2a54fd335835e08be57c62498c1a1b33ad6c81423d67039",
+      "size_bytes": 2609888
+    },
+    {
+      "model": "weekly_temporal_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly_temporal/pfz_temporal_attn_c1.keras",
+      "sha256": "6472b3d374d8c68a999486311498d42e93694d11afbee382d8bdaaf10f9eece1",
+      "size_bytes": 2136674
+    },
+    {
+      "model": "weekly_temporal_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly_temporal/pfz_temporal_attn_c2.keras",
+      "sha256": "1912986416a78274b1e41fd1959ebcaeabd85fedadb93d882cf16b844e479992",
+      "size_bytes": 2676819
+    },
+    {
+      "model": "weekly_temporal_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly_temporal/pfz_temporal_attn_c3.keras",
+      "sha256": "d577554926ff641a0eccf5c259d9ce996f0d2d9e3d43048ae66df0fdabc74c09",
+      "size_bytes": 2425755
+    },
+    {
+      "model": "weekly_temporal_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly_temporal/pfz_temporal_attn_c4.keras",
+      "sha256": "285e2522d8ef88d476e35012950dfdd36ffdc75a64476ece048e68f81e3610c2",
+      "size_bytes": 2268147
+    },
+    {
+      "model": "weekly_temporal_lstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "weekly_temporal/pfz_temporal_attn_c5.keras",
+      "sha256": "6b80cb53b1d4e8620f8391e9b30f8e9d63e490371eb41dcc4b3d91be18117b5b",
+      "size_bytes": 2664151
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel/pfz_perpixel_c0.keras",
+      "sha256": "2e591c16064d463ec870f53a707c3ad3eadeff9221eb06f4419d274ff451e33f",
+      "size_bytes": 1280290
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel/pfz_perpixel_c1.keras",
+      "sha256": "6a4f2daa9d07e3c66a934cabdf8820747a21cfd55613bbf69faf7deabdc8692c",
+      "size_bytes": 1280296
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel/pfz_perpixel_c2.keras",
+      "sha256": "0f5becc4ad481cc8c54823a1b7894beec0c99cf2074c2c73fd42c7d65fb2d8fe",
+      "size_bytes": 1280295
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel/pfz_perpixel_c3.keras",
+      "sha256": "8925c3d50d351f1eabbb5728cb36e16cf932abfa17ed4c22519ec27d6c9ab72e",
+      "size_bytes": 1280296
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel/pfz_perpixel_c4.keras",
+      "sha256": "492d903bf75785b09ed511ad1fc733180687ce7b60de06ee4e352e6fa1fd9590",
+      "size_bytes": 1280295
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel/pfz_perpixel_c5.keras",
+      "sha256": "45c6164ef8707bcf8bb85373a6acf9a445c3de8986cfa3268f4adbe669e7f2f6",
+      "size_bytes": 1280300
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel_v2/pfz_perpixel_v2_c0.keras",
+      "sha256": "f647c57eda6497dc2a6a5a1a71b832a9e09151a446b95147443a06b2b4d800bd",
+      "size_bytes": 1300124
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel_v2/pfz_perpixel_v2_c1.keras",
+      "sha256": "a9f40890618731cbe8ec7e4ebdd3cb04bc4019730e30ae5a95c31decd7d6a524",
+      "size_bytes": 1300131
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel_v2/pfz_perpixel_v2_c2.keras",
+      "sha256": "68e8087a25df13526819af243f44cf6cfacb8917acb45413981d50b636111c43",
+      "size_bytes": 1300130
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel_v2/pfz_perpixel_v2_c3.keras",
+      "sha256": "bf882d66cdedf6d5dab1dde876bdda94fd17a049eae74bce0e210e5a2178ed94",
+      "size_bytes": 1300231
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel_v2/pfz_perpixel_v2_c4.keras",
+      "sha256": "d25bde93cf647bca6901baf2bd153a608f538f21bdf9d6034dd9c8080bc57066",
+      "size_bytes": 1300231
+    },
+    {
+      "model": "perpixel_bilstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "perpixel_v2/pfz_perpixel_v2_c5.keras",
+      "sha256": "2956c0ef3fa4015f6d58ab9d9163af02bac0f862d9db5c4a50370841f36381a5",
+      "size_bytes": 1300135
+    },
+    {
+      "model": "convlstm_refiner",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "convlstm_refiner/convlstm_refiner.keras",
+      "sha256": "6fd433df544ad00f1d9adeb88b3aa3416e1a5762d81cab0a61050b871e0f33d0",
+      "size_bytes": 853447
+    },
+    {
+      "model": "convlstm_refiner",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "convlstm_refiner_v2/convlstm_refiner_v2.keras",
+      "sha256": "6ab1480e4ae1240124fe683b67bdd3fdd2caa423bd0ec4e2347459aed2a7e30e",
+      "size_bytes": 1727434
+    },
+    {
+      "model": "convlstm_refiner",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "convlstm_refiner_v3/convlstm_refiner_v3.keras",
+      "sha256": "a280024a8b3312b59a0a79afb508f866bd0a909bcd5b676615f4777759c20cb1",
+      "size_bytes": 1727434
+    },
+    {
+      "model": "convlstm_refiner",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "convlstm_refiner_v4/convlstm_refiner_v4.keras",
+      "sha256": "2b6a9635c5392e20be9069a0bcde4d6b8fc4d231508bc83a4bfcc492a1232df7",
+      "size_bytes": 1727437
+    },
+    {
+      "model": "convlstm_refiner",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "convlstm_refiner_v5/convlstm_refiner_v4.keras",
+      "sha256": "5c2758812f2e2a164e40c9f36b3de4a39a059dfd3dfc96393ab3bba1d4b800f1",
+      "size_bytes": 1732083
+    },
+    {
+      "model": "direct_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "direct_convlstm/direct_convlstm.keras",
+      "sha256": "285f3b16b122ae28316ea135a836b2fa66dd983e11d3aa19bac0191e776fb70d",
+      "size_bytes": 2286338
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_bilstm/pfz_emb_c0.keras",
+      "sha256": "50f1d63c766d6599f6e56baa07c0da126317ad453f2e8a458d89ce335ee448e4",
+      "size_bytes": 1314379
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_bilstm/pfz_emb_c1.keras",
+      "sha256": "47b499c415de352d62259aea8f802fd2dc4e3fdcc631f8f9522f30ea124447b2",
+      "size_bytes": 1314386
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_bilstm/pfz_emb_c2.keras",
+      "sha256": "aa72a6398989896249831793be0dc87a41d9ed23ce0e3976df8e59193df2d649",
+      "size_bytes": 1314385
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_bilstm/pfz_emb_c3.keras",
+      "sha256": "ef25a22d8b2b33920063daefb3ae1d4649b6f3f666694cd24998ac94193dee71",
+      "size_bytes": 1314486
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_bilstm/pfz_emb_c4.keras",
+      "sha256": "b64a6f36b6254a22860e5e741a3a10c9bd3263fcb45300a61e8adc87f63d32ab",
+      "size_bytes": 1314486
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_bilstm/pfz_emb_c5.keras",
+      "sha256": "d46e235c278afcd147c55f6fd4c1cb7d2e198c5c4ef778b3cebae0b2bac935b5",
+      "size_bytes": 1314391
+    },
+    {
+      "model": "hybrid_convlstm",
+      "status": "preliminary",
+      "implemented_in_repo": false,
+      "file": "v2_convlstm/v2_convlstm.keras",
+      "sha256": "e6def1a564c41dc96a00cc5d3b34b8c44450c0d7ec533f120726098922c2a81b",
+      "size_bytes": 2135481
+    }
+  ]
+}
