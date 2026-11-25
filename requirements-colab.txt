@@ -1,0 +1,3 @@
+# Google Colab: TensorFlow / Keras / NumPy / pandas / matplotlib / scikit-learn / scipy are preinstalled.
+# Only the packages Colab does not have:
+-r requirements-core.txt
