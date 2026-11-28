@@ -6,7 +6,7 @@ Features: 8 ocean (current) + 8 delta_1w (week-over-week change)
 Target: anomaly-based binarization (above rolling 4-week mean AND above training 75th pct)
 """
 
-from config import *
+from original_scripts.config import *
 
 N_ZONES  = 6
 N_FEATS  = 20    # matches N_FEATURES_TEMPORAL

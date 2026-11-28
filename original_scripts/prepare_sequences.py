@@ -1,4 +1,4 @@
-from config import *
+from original_scripts.config import *
 
 # step 10
 # ──────────────────────────────────────────────────────────────

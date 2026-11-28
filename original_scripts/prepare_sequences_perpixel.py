@@ -39,7 +39,7 @@
 # Raw un-normalised hours are in data/raw/gfw_fishing.csv but re-reading
 # them here would break the minimal-change constraint.
 
-from config import *
+from original_scripts.config import *
 from scipy.ndimage import sobel as scipy_sobel
 import pandas as pd
 

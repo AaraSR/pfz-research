@@ -1,4 +1,4 @@
-from config import *
+from original_scripts.config import *
 # step 3
 # ── Open datasets ──────────────────────────────────────────────
 bgc = xr.open_dataset(BGC_FILE)

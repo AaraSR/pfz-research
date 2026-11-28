@@ -2,7 +2,7 @@
 Replaces prepare_sequences.py for the weekly pipeline. Save outputs to data/processed/weekly/.
 """
 
-from config import *
+from original_scripts.config import *
 N_ZONES = 6
 
 FEATURE_VARS_W = ["dissic", "chl", "talk", "mlotst", "so",

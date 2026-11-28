@@ -1,4 +1,4 @@
-from config import *
+from original_scripts.config import *
 import copernicusmarine
 
 # ── Download Biogeochemical Dataset (0.25° resolution) ─────────
