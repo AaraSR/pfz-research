@@ -9,6 +9,7 @@ data/
 *.nc
 *.csv
 !tests/**/*.csv
+!src/pfz/data/
 
 # generated results and weights (publish checkpoints on Hugging Face instead)
 outputs/
