@@ -1,0 +1,157 @@
+# =============================================================================
+# config.yaml - the single configuration file for the whole pipeline
+#
+# Colab / Docker / local all read this same file. Override single values on the
+# command line without editing it, e.g.
+#     python -m pfz train --model st_unet --set models.st_unet.training.epochs=2
+#
+# Values marked "from the notebook" were copied from the executable cells of
+# colab_notebooks/14_st_unet.ipynb (the source of truth for the final model).
+# =============================================================================
+
+paths:
+  data_dir: data            # raw/ and processed/ live below this. Override with $PFZ_DATA_DIR
+  raw_subdir: raw
+  processed_subdir: processed
+  outputs_dir: outputs      # outputs/<model>/<run_name>/...   Override with $PFZ_OUTPUT_DIR
+  checkpoints_dir: checkpoints   # downloaded pretrained weights. Override with $PFZ_CHECKPOINT_DIR
+
+# ---------------------------------------------------------------- study area
+region:                     # from config.py
+  lat_min: -16.130622
+  lat_max: 25.673336
+  lon_min: 55.300777
+  lon_max: 102.726556
+
+# Requested download period (from config.py).
+# NOTE: the CMEMS BGC (chlorophyll / carbonate) files used in the research only start on
+# 2021-11-01, so after merging the effective study period is 2021-11-01 -> 2024-12-31
+# (1157 daily steps, 166 weekly steps in notebook 14). See inconsistency.md.
+dates:
+  start: "2019-01-01"
+  end: "2024-12-31"
+
+# ---------------------------------------------------------------- data download
+cmems:                      # dataset ids / variables from download_data.py
+  bgc_depth: 0.4940253794193268
+  phy_depth: 0
+  bgc_carbonate:
+    dataset_id: cmems_mod_glo_bgc-car_anfc_0.25deg_P1D-m
+    # 'ph' was removed from the download in download_data.py. The older per-pixel
+    # experiments (notebooks 10-13) were built with ph (see docs/legacy_models.md); to
+    # rebuild their data add ph here. The final ST-UNet does not use dissic/talk/ph.
+    variables: [dissic, talk]
+  bgc_chl:
+    dataset_id: cmems_mod_glo_bgc-pft_anfc_0.25deg_P1D-m
+    variables: [chl]
+  physical:
+    dataset_id: cmems_obs-mob_glo_phy_my_0.125deg_P1D-m
+    variables: [mlotst, so, to, ugo, vgo, zo]
+  # file names inside data/raw/ ({start_year}/{end_year} come from `dates`)
+  raw_files:
+    bgc: "bgc_data_{start_year}_{end_year}.nc"
+    chl: "chl_data_{start_year}_{end_year}.nc"
+    phy: "phy_data_{start_year}_{end_year}.nc"
+
+gfw:                        # from download_data.py
+  dataset: "public-global-fishing-effort:latest"
+  spatial_resolution: LOW
+  temporal_resolution: DAILY
+  group_by: GEARTYPE
+  aoi_polygon: [[55.0, -16.0], [103.0, -16.0], [103.0, 25.0], [55.0, 25.0], [55.0, -16.0]]
+  raw_file: gfw_fishing.csv
+
+# ---------------------------------------------------------------- preprocessing
+# Logic of colab/notebooks 00b_debug_preprocess_5_year (the version that produced
+# merged_weekly.nc used by notebook 14), not of the older root preprocess.py.
+preprocess:
+  daily_file: merged_dataset.nc     # normalised daily cube
+  weekly_file: merged_weekly.nc     # weekly mean + sin/cos season; input of every weekly model
+  scalers_file: scalers.pkl
+  regrid_method: linear             # PHY (0.125 deg) and CHL are interpolated onto the BGC 0.25 deg grid
+  weekly_rule: 1W                   # xarray resample rule (weeks end on Sunday)
+  season_period_weeks: 52
+  gfw_hours_column: fishing_hours   # older CSV exports used "hours"; the loader accepts either
+  normalise_vars: [dissic, ph, chl, talk, mlotst, so, to, ugo, vgo, zo]
+
+# Chronological split used everywhere (test = the remaining 15 %)
+split:
+  train: 0.70
+  val: 0.15
+
+# ---------------------------------------------------------------- evaluation defaults
+# Models can override these in their own block.
+evaluation:
+  thresholds: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+  fpr_penalty: 0.8
+  persistence_threshold: 0.5
+  rmse_thresholds: [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40,
+                    0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]
+  opening_structure_size: 3
+
+# ---------------------------------------------------------------- Hugging Face
+# Intended distribution platform for pretrained checkpoints. repo_id is left empty on
+# purpose: create your own model repo, upload with `python -m pfz upload-checkpoints`
+# and put its id here (or pass --repo-id). Nothing has been uploaded by this repository.
+huggingface:
+  repo_id: AaraSR/pfz-research
+  repo_type: model
+  revision: main
+  manifest: checkpoints/manifest.json
+
+# ---------------------------------------------------------------- reproducibility
+seed: null                  # the notebooks never fixed a seed; set an int to make runs repeatable
+
+# =============================================================================
+# models
+# =============================================================================
+models:
+
+  # ------------------------------------------------------------------------
+  # FINAL MODEL: ST-UNet V4  (colab_notebooks/14_st_unet.ipynb, IEEE AIDML 2026)
+  # ------------------------------------------------------------------------
+  st_unet:
+    time_steps: 7                   # 7-week lookback
+    phys_vars: [to, chl, ugo, vgo, mlotst, so]   # channels 1-6; channel 0 = fish_roll4
+    rolling_weeks: 4                # fish_roll4 = trailing 4-week mean of fishing_effort (min_periods=1)
+    gt_percentile: 75               # binary GT: > 75th percentile of non-zero *training* weeks
+    architecture:
+      history_dropout: 0.45         # HistoryChannelDropout on channel 0 (V4; V3 used 0.20)
+      embedder_filters: 8           # Conv3D 1x1x1 pixel embedder
+      encoder_filters: [16, 32]     # two encoder levels
+      bottleneck_filters: 64        # ConvLSTM2D at 42x48
+      bottleneck_recurrent_dropout: 0.2
+    loss:                           # make_focal_tversky_loss(...)
+      pw: auto                      # 'auto' = POS_W (clip((1-p)/p, 1, 3), = 3.0 on the real data) as the notebook
+                                    # does via make_focal_tversky_loss(POS_W_ST). The paper says pw=2.0 (see inconsistency.md).
+                                    # Set a number to force a value, e.g. 2.0 to follow the paper.
+      gamma_bce: 2.0
+      alpha: 0.70
+      beta: 0.30
+      gamma_tv: 1.333
+    training:
+      learning_rate: 5.0e-4
+      clipnorm: 1.0
+      epochs: 120
+      batch_size: 2
+      shuffle: true
+      pos_weight_clip: [1.0, 3.0]   # POS_W = clip((1-p)/p, 1, 3) from the training positive rate
+    callbacks:
+      wf1_threshold: 0.10           # ValWF1Callback threshold (hard-coded in notebook cell 4)
+      wf1_patience: 20
+      reduce_lr_factor: 0.5
+      reduce_lr_patience: 5
+      min_lr: 1.0e-6
+    evaluation:
+      thresholds: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60]
+      fpr_penalty: 0.8
+      temporal_diag_thresholds: [0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50]
+      predict_batch_size: 2
+      map_threshold: null           # display-only threshold for the map. null = BEST_T (notebook default)
+    checkpoint_name: st_unet.keras
+
+  # ------------------------------------------------------------------------
+  # PRELIMINARY EXPERIMENTS (earlier models of the research, not the paper's final model).
+  # They are listed in src/pfz/registry.py and described in docs/legacy_models.md.
+  # A model gets a block here when its module is ported; none is ported in this version.
+  # ------------------------------------------------------------------------
