@@ -4,6 +4,8 @@ data
 outputs
 checkpoints/*.keras
 checkpoints/*/
+!checkpoints/manifest.json
+!checkpoints/README.md
 **/__pycache__
 .pytest_cache
 *.nc
