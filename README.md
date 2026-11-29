@@ -131,7 +131,7 @@ download  ->  preprocess  ->  (prepare)  ->  train  ->  evaluate
 * TensorFlow 2.16 or newer with Keras 3. A GPU is recommended for training on real data; CPU is enough for the smoke test.
 
 ```bash
-git clone https://github.com/<user>/pfz-research.git
+git clone https://github.com/AaraSR/pfz-research.git
 cd pfz-research
 python -m venv .venv
 source .venv/bin/activate          # Windows Git Bash: source .venv/Scripts/activate
@@ -291,7 +291,7 @@ from google.colab import drive
 drive.mount("/content/drive")
 
 # 3. Clone and install (Colab already provides TensorFlow)
-!git clone https://github.com/<user>/pfz-research.git /content/pfz
+!git clone https://github.com/AaraSR/pfz-research.git /content/pfz
 %cd /content/pfz
 !pip install -q -r requirements-colab.txt
 !pip install -q -e . --no-deps
@@ -371,17 +371,19 @@ Limitations to keep in mind:
 
 ## 14. Citation
 
-Please cite the paper (see also [`CITATION.cff`](CITATION.cff)). Paper link: `<PAPER DOI OR IEEE XPLORE URL - fill in>`
+Please cite the paper (see also [`CITATION.cff`](CITATION.cff)). Paper link: [`Spatiotemporal U-Net with Focal Tversky Loss for Weekly Potential Fishing Zone Prediction in the North Indian Ocean`](https://ieeexplore.ieee.org/abstract/document/11749266)
 
 ```bibtex
-@inproceedings{raut2026stunet,
-  title     = {Spatiotemporal U-Net with Focal Tversky Loss for Weekly Potential Fishing Zone Prediction in the North Indian Ocean},
-  author    = {Raut, A. and Rele, C. and Kulkarni, S. and Makdey, S.},
-  booktitle = {2026 IEEE International Conference on Applied Intelligence Devices, Machine Learning, and Data Science (AIDML)},
-  year      = {2026},
-  address   = {Bilaspur, India},
-  doi       = {<DOI - fill in>}
-}
+@INPROCEEDINGS{11749266,
+  author={A., Raut and C., Rele and S., Kulkarni and S., Makdey},
+  booktitle={2026 IEEE International Conference on Applied Intelligence Devices, Machine Learning, and Data Science (AIDML)}, 
+  title={Spatiotemporal U-Net with Focal Tversky Loss for Weekly Potential Fishing Zone Prediction in the North Indian Ocean}, 
+  year={2026},
+  volume={},
+  number={},
+  pages={1-7},
+  keywords={Modeling;Fish;Oceans;Pixel;Printing;Timing;Machine learning;Equations;Testing;Training;Potential Fishing Zones;ConvLSTM;U-Net;spatiotemporal prediction;Indian Ocean;Focal Tversky loss;GFW;Copernicus Marine},
+  doi={10.1109/AIDML70736.2026.11749266}}
 ```
 
 Please also credit the data providers as their terms require (section 15).
