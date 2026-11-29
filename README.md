@@ -10,7 +10,7 @@ for Weekly Potential Fishing Zone Prediction in the North Indian Ocean* (IEEE AI
 **Paper:** [`Spatiotemporal U-Net with Focal Tversky Loss for Weekly Potential Fishing Zone Prediction in the North Indian Ocean`](https://ieeexplore.ieee.org/document/11749266)  
 **Checkpoints:** [`AaraSR/pfz-research`](https://huggingface.co/AaraSR/pfz-research)  
 **Processed data:** [`datasets/AaraSR/pfz-research-data`](https://huggingface.co/datasets/AaraSR/pfz-research-data)  
-**Code license:** Apache-2.0 (third-party data has its own terms, see [License](#15-license))
+**Code license:** [Apache-2.0](LICENSE) (third-party data has its own terms, see [License](#15-license))
 
 ## Contents
 
