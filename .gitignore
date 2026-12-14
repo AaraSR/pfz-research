@@ -39,3 +39,6 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+
+# Private documents
+docs/private/*
