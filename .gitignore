@@ -41,4 +41,6 @@ Thumbs.db
 .vscode/
 
 # Private documents
+inconsistency.md
 docs/private/*
+original_scripts/*notebooks
